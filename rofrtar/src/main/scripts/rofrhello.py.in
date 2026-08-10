@@ -1,6 +1,6 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 #
-import urllib2
+import urllib.request
 import sys
 import re
 
@@ -11,13 +11,13 @@ listRecords = \
     oaiurl + "?verb=ListRecords&metadataPrefix=ivo_vor&set=ivoa_publishers"
 
 line = None
-lr = urllib2.urlopen(listRecords)
+lr = urllib.request.urlopen(listRecords)
 
 sys.stdout.write("Content-type: application/xml\n\n")
 
 for line in lr:
+    line = line.decode("utf-8")
     sys.stdout.write(line);
     if xmldeclre.search(line):
         sys.stdout.write('<?xml-stylesheet type="text/xsl" ')
         sys.stdout.write('href="/rofr.xsl"?>\n')
-

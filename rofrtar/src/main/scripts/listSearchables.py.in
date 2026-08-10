@@ -1,9 +1,10 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 
 # intended as replacement for listSearchables.py
 
 import sys
-import urllib2
+import urllib.request
+import urllib.parse
 
 import cgi, cgitb
 
@@ -18,58 +19,59 @@ query = "select distinct r.ivoid, r.res_type, r.res_title, r.reference_url, c.iv
 # Properly set the lowercase responseformat and param_format for the CSV response.
 # jenkinsd 2025.10.07
 #
-payload = urllib.urlencode({
+payload = urllib.parse.urlencode({
   'LANG': 'ADQL',
   'responseformat': 'csv',
   'param_format': 'csv',
   'QUERY': query
-})
+}).encode("utf-8")
 
 # Properly set the MAST RegTAP server URL.
 # jenkinsd 2025.10.07
 #
 url = "https://mast.stsci.edu/vo-tap/api/v0.1/registry/sync"
-request = urllib2.Request(url, data=payload)
-resp = urllib2.urlopen(request)
+request = urllib.request.Request(url, data=payload)
+resp = urllib.request.urlopen(request)
 
 # ESO RegTAP  has in VAO RegTap ivo://esavo/registry/tap resource type catalogservice
 # but SOAP registry has this as resource of type registry with ivo://esavo/registry/tap
 
 # print page
 if embedded is None:
-  print "<html xmlns:vr=\"http://www.ivoa.net/xml/VOResource/v1.0\" xmlns:ri=\"http://www.ivoa.net/xml/RegistryInterface/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">"
-  print "<head>"
-  print "<META http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">"
-  print "<title>RofR: IVOA Registry of Registries</title>"
-  print "<link type=\"text/css\" rel=\"stylesheet\" href=\"/ivoa_rofr.css\">"
-  print "</head>"
-  print "<body>"
-  print "<center><table width=\"100%\" border=\"0\">"
-  print "<tr>"
-  print "<td>"
-  print "<font class=\"titleText\"><b>I</b>nternational"
-  print "      <span style=\"visibility: hidden\">i</span><b>V</b>irtual"
-  print "      <span style=\"visibility: hidden\">i</span><b>O</b>bservatory"
-  print "      <span style=\"visibility: hidden\">i</span><b>A</b>lliance</font><br><font class=\"titleText\" style=\"font-size: 18pt; font-weight: 600\"><a name=\"rofr\" title=\"IVOA Registry of Registries\" class=\"titleText\">IVOA Registry of Registries</a></font><br><br>"
-  print "</td>"
-  print "<td align=\"right\"><a href=\"/\"><img src=\"/IVOA_wb_300.jpg\" width=\"150\" height=\"85\" border=\"0\" alt=\"ivoa.net\"></a></td>"
-  print "</tr>"
-  print "<tr><td colspan=\"2\"><table cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\"><tr>"
-  print "<td class=\"rollcall\"><a href=\"devel8:8004/regvalidate/regvalidate.html\">Register/Validate a Registry</a></td>"
-  print "<td class=\"rollcall\"><a href=\"http://www.ivoa.net/cgi-bin/twiki/bin/view/IVOA/IvoaResReg/RegistryGuide\">Guide for Registry Providers</a></td>"
-  print "<td class=\"rollcall\"><a href=\"http://www.ivoa.net/cgi-bin/twiki/bin/view/IVOA/IvoaResReg/RegistrySpecs\">Registry Specifications</a></td>"
-  print "<td class=\"rollcall\"><a href=\"http://www.ivoa.net/cgi-bin/twiki/bin/view/IVOA/IvoaResReg\">IVOA Registry Working Group</a></td>"
-  print "</tr></table></td></tr>"
-  print "</table></center>"
-  print "<h1>Searchable Registries</h1>"
-  print
-  print "These registries claim to harvest from publishers regularly and"
-  print "therefore should have records for all resources known in the VO."
+  print("<html xmlns:vr=\"http://www.ivoa.net/xml/VOResource/v1.0\" xmlns:ri=\"http://www.ivoa.net/xml/RegistryInterface/v1.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">")
+  print("<head>")
+  print("<META http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">")
+  print("<title>RofR: IVOA Registry of Registries</title>")
+  print("<link type=\"text/css\" rel=\"stylesheet\" href=\"/ivoa_rofr.css\">")
+  print("</head>")
+  print("<body>")
+  print("<center><table width=\"100%\" border=\"0\">")
+  print("<tr>")
+  print("<td>")
+  print("<font class=\"titleText\"><b>I</b>nternational")
+  print("      <span style=\"visibility: hidden\">i</span><b>V</b>irtual")
+  print("      <span style=\"visibility: hidden\">i</span><b>O</b>bservatory")
+  print("      <span style=\"visibility: hidden\">i</span><b>A</b>lliance</font><br><font class=\"titleText\" style=\"font-size: 18pt; font-weight: 600\"><a name=\"rofr\" title=\"IVOA Registry of Registries\" class=\"titleText\">IVOA Registry of Registries</a></font><br><br>")
+  print("</td>")
+  print("<td align=\"right\"><a href=\"/\"><img src=\"/IVOA_wb_300.jpg\" width=\"150\" height=\"85\" border=\"0\" alt=\"ivoa.net\"></a></td>")
+  print("</tr>")
+  print("<tr><td colspan=\"2\"><table cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\"><tr>")
+  print("<td class=\"rollcall\"><a href=\"devel8:8004/regvalidate/regvalidate.html\">Register/Validate a Registry</a></td>")
+  print("<td class=\"rollcall\"><a href=\"http://www.ivoa.net/cgi-bin/twiki/bin/view/IVOA/IvoaResReg/RegistryGuide\">Guide for Registry Providers</a></td>")
+  print("<td class=\"rollcall\"><a href=\"http://www.ivoa.net/cgi-bin/twiki/bin/view/IVOA/IvoaResReg/RegistrySpecs\">Registry Specifications</a></td>")
+  print("<td class=\"rollcall\"><a href=\"http://www.ivoa.net/cgi-bin/twiki/bin/view/IVOA/IvoaResReg\">IVOA Registry Working Group</a></td>")
+  print("</tr></table></td></tr>")
+  print("</table></center>")
+  print("<h1>Searchable Registries</h1>")
+  print()
+  print("These registries claim to harvest from publishers regularly and")
+  print("therefore should have records for all resources known in the VO.")
   
-print "<div><dl>"
+print("<div><dl>")
 
 i=0
 for line in resp:
+  line = line.decode("utf-8")
   if i == 0:
     i = i + 1
     continue
@@ -77,20 +79,18 @@ for line in resp:
   fields = line.split(',')
   if len(fields) != 10:
     continue
-  print "<dt><a href=\"" + fields[3] + "\">" + fields[2] + "</a></dt>"
-  print "<dd>"
-  print "<strong>IVOA Identifier:</strong> " + fields[0] + "<br>"
+  print("<dt><a href=\"" + fields[3] + "\">" + fields[2] + "</a></dt>")
+  print("<dd>")
+  print("<strong>IVOA Identifier:</strong> " + fields[0] + "<br>")
 
   if fields[7].startswith("vs:paramhttp"):
-    print "<strong>RegTAP service endpoint:</strong> " + fields[9] + "<br>"
+    print("<strong>RegTAP service endpoint:</strong> " + fields[9] + "<br>")
   else:
-    print "<strong>Search service endpoint:</strong> " + fields[9] + "<br>"
+    print("<strong>Search service endpoint:</strong> " + fields[9] + "<br>")
 
-  print "</dd>"
-  print "<p></p>"
+  print("</dd>")
+  print("<p></p>")
 
-print "</dl></div>"
-print "</body>"
-print "</html>"
-
-
+print("</dl></div>")
+print("</body>")
+print("</html>")

@@ -175,7 +175,11 @@ sub read_database
    }
    
    # get contents of the current directory
-   opendir (DIR, "$self->{'datadir'}$directory");
+   if (! opendir (DIR, "$self->{'datadir'}$directory")) {
+      print STDERR "VORegInABox::FileStoreOAI: Unable to read ",
+                   "$self->{'datadir'}$directory: $!\n";
+      return;
+   }
    my @files = readdir (DIR);
    closedir (DIR);
    
@@ -405,9 +409,14 @@ sub Archive_Identify
    $identity->{'deletedRecord'} = $self->{'deletedRecord'};
    
    # add in external description containers
-   opendir (DIR, "$self->{confdir}");
-   my @files = readdir (DIR);
-   closedir (DIR);
+   my @files = ();
+   if (opendir (DIR, "$self->{confdir}")) {
+      @files = readdir (DIR);
+      closedir (DIR);
+   } else {
+      print STDERR "VORegInABox::FileStoreOAI: Unable to read ",
+                   "$self->{confdir}: $!\n";
+   }
 
    foreach my $identityfile (grep { /^identity[^\.]*\.xml$/ } @files)
    {
