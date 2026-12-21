@@ -12,6 +12,10 @@
    <xsl:variable name="rofroai"
                  select="'@rofr_base_url@/cgi-bin/oai.pl'"/>
 
+   <xsl:variable name="ucase">ABCDEFGHIJKLMNOPQRSTUVWXYZ</xsl:variable>
+   <xsl:variable name="lcase">abcdefghijklmnopqrstuvwxyz</xsl:variable>
+   <xsl:variable name="registryStdId">ivo://ivoa.net/std/registry</xsl:variable>
+
    <xsl:template match="/">
       <xsl:apply-templates select="." mode="div"/>
    </xsl:template>
@@ -19,7 +23,7 @@
    <xsl:template match="/" mode="div">
 <div>
 <dl>
-<xsl:apply-templates select="//ri:Resource[*[name()='capability'][@standardID='ivo://ivoa.net/std/Registry' and
+<xsl:apply-templates select="//ri:Resource[*[name()='capability'][translate(@standardID, $ucase, $lcase)=$registryStdId and
                                  contains(@xsi:type,':Harvest')]]" />
 </dl>
 </div>
@@ -32,7 +36,7 @@
        <a href="{$rofroai}?verb=GetRecord&amp;metadataPrefix=ivo_vor&amp;identifier={identifier}"><xsl:value-of select="*[name()='identifier']"/></a> <br />
        <strong>OAI service endpoint: </strong> 
        <xsl:value-of
-       select="*[name()='capability'][@standardID='ivo://ivoa.net/std/Registry' and 
+       select="*[name()='capability'][translate(@standardID, $ucase, $lcase)=$registryStdId and 
                           contains(@xsi:type,':Harvest')]/*[name()='interface'][contains(@xsi:type,':OAIHTTP')]/*[name()='accessURL'][1]"/> </dd> <p></p>
 
    </xsl:template>
